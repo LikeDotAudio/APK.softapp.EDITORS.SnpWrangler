@@ -74,3 +74,23 @@ A problem card also publishes a retained record on `APK.audio/System/Problems/{s
 | SMPTE ST 2110 | video, audio and ancillary senders |
 | SMPTE ST 2022-7 | red and blue legs |
 | ISO 16739-1:2024 (IFC4X3_ADD2) | the `.ifc` twin of the saved model |
+
+## Other contracts
+
+| Item | Contract | Kept by |
+|---|---|---|
+| block type and editor | `snpwrangler`, editor `SNP Stream Wrangler`; `display.json` also lists `st2110`, `st2022_7`, `multicast` | [`js/snpHost.js:9`](../../js/snpHost.js#L9) |
+| IFC property sets | `APK_SnpUnit`, `APK_SnpStream` (StreamId, Leg, Enabled, SignalType), `APK_MediaStream`, `APK_Identity.MacAddress`, `APK_Part.PartId` | [`js/snpIfc.js:121`](../../js/snpIfc.js#L121) |
+| essence names | VIDEO `ST2110-20`, AUDIO `ST2110-30`, ANC `ST2110-40` | [`js/snpIfc.js:33`](../../js/snpIfc.js#L33) |
+| exports | `snpToIfc`, `snpFromIfc`, `schemaOf` | [`js/snpIfc.js:61`](../../js/snpIfc.js#L61) [`js/snpIfc.js:204`](../../js/snpIfc.js#L204) |
+| device binding | `deviceId` is the MAC, serial or agent name of the discovered unit | [`js/snpModel.js:196`](../../js/snpModel.js#L196) |
+
+## Audit coverage
+
+Line-by-line audit of the source. Files under `vendor/` and `Documentation/` are not included.
+
+Read: display.json, config/*.json, js/signalTypes.js, js/vocabulary.js, js/snpHost.js, js/snpModel.js, js/snpIfc.js, js/app.js to about line 213, scripts/vendor-ifc.mjs.
+
+Not read: the rest of js/app.js, js/snpSvg.js, index.html, css/theme.css, package.json, test/*, README.md.
+
+Rows above that concern the files that were not read were not re-checked.
