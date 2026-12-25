@@ -36,9 +36,9 @@ Inside the CAD, **Save** puts the block in the drawing. Standalone, **Save** wri
 | Stage | One row for each stream: type, name, red leg, blue leg and enable mark |
 | Right panel | Stream inspector and the redundancy audit |
 
-![The same page after the start event was sent by hand from the browser console, for this picture only. It shows the five sample streams.](../%F0%9F%93%B8Shots/snp-started.png)
+![The same page after a manual start event from the browser console, for this picture only. It shows the five sample streams.](../%F0%9F%93%B8Shots/snp-started.png)
 
-*The same page after the start event was sent by hand from the browser console, for this picture only. It shows the five sample streams.*
+*The same page after a manual start event from the browser console, for this picture only. It shows the five sample streams.*
 
 ## Operate the app
 
