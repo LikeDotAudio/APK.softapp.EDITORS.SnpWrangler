@@ -15,3 +15,11 @@ The IFC (`js/snpIfc.js`, written with the contracts STEP codec vendored by `scri
 | a stream leg | an `IfcDistributionCircuit` AUDIOVISUAL under its network, as the BIM network plan writes a planned stream: `APK_MediaStream` {MulticastGroup, UdpPort, Channels, Redundancy, Transport}, its sender the unit's leg port (`IfcRelAssignsToGroup` 'Senders'); `APK_SnpStream` {StreamId, Leg, Enabled, SignalType} ties it back to the row |
 
 `APK_SnpUnit` and `APK_SnpStream` are declared in DATABASE.server.BIM `SRC/tools/ifc/apk_psets_editors.py`; the fixture is checked by `editors_census.py EDITORS.SnpWrangler`. The Export CSV is a stream table for the unit's own import, not a model.
+
+## Further principles
+
+| Principle | Kept by |
+|---|---|
+| The two legs never share a group. | [`js/snpModel.js:132`](../../js/snpModel.js#L132) |
+| Bind by MAC or serial. | [`js/snpModel.js:195`](../../js/snpModel.js#L195) |
+| CSV is for the unit, IFC is for the model. | [`js/app.js:250`](../../js/app.js#L250) |
